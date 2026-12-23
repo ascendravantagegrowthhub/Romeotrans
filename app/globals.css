@@ -2,28 +2,47 @@
 @tailwind components;
 @tailwind utilities;
 
-body { @apply bg-mist text-ink antialiased; }
-:focus-visible { outline: 2px solid #3B5BDB; outline-offset: 2px; }
+:root {
+  --bg: 248 250 252;
+  --card: 255 255 255;
+  --text: 11 31 58;
+  --muted: 100 116 139;
+  --primary: 37 99 235;
+  --primary-hover: 29 78 216;
+  --primary-soft: 219 234 254;
+  --on-primary: 255 255 255;
+  --border: 226 232 240;
+  --flag: 245 158 11;
+  --flag-soft: 254 243 199;
+  --flag-text: 146 64 14;
+}
+.dark {
+  --bg: 8 20 38;
+  --card: 16 33 58;
+  --text: 248 250 252;
+  --muted: 168 183 204;
+  --primary: 96 165 250;
+  --primary-hover: 59 130 246;
+  --primary-soft: 23 46 84;
+  --on-primary: 8 20 38;
+  --border: 38 59 87;
+  --flag: 245 158 11;
+  --flag-soft: 69 53 24;
+  --flag-text: 252 211 77;
+  color-scheme: dark;
+}
 
-/* ---------- Landing page motion (CSS only, no libraries) ---------- */
+body { @apply bg-mist text-ink antialiased; }
+mark { color: inherit; }
+input, select, textarea { background: rgb(var(--card)); color: rgb(var(--text)); }
+:focus-visible { outline: 2px solid rgb(var(--primary)); outline-offset: 2px; }
+
 @keyframes float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-26px) } }
 @keyframes bar { 0%,100% { transform: scaleY(.2) } 50% { transform: scaleY(1) } }
 @keyframes rise { from { opacity: 0; transform: translateY(12px) } }
-@keyframes ring { 0% { box-shadow: 0 0 0 0 rgba(232,182,76,.65) } 100% { box-shadow: 0 0 0 12px rgba(232,182,76,0) } }
+@keyframes ring { 0% { box-shadow: 0 0 0 0 rgba(245,158,11,.6) } 100% { box-shadow: 0 0 0 12px rgba(245,158,11,0) } }
 @keyframes marquee { to { transform: translateX(-50%) } }
 
 .anim-float { animation: float 9s ease-in-out infinite; }
 .wave-bar { transform-origin: center; animation: bar 1.4s ease-in-out infinite; }
-.word { display: inline-block; margin-right: .3em; animation: rise .5s both; }
-.flag-word { background: rgba(232,182,76,.2); color: #F6D98E; border-radius: 4px; padding: 0 4px; animation: rise .5s both, ring 2s 2.8s infinite; border-bottom: 2px solid #E8B64C; }
-.marquee-track { display: flex; width: max-content; animation: marquee 32s linear infinite; }
-.marquee:hover .marquee-track { animation-play-state: paused; }
-.grid-bg { background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px); background-size: 48px 48px; mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%); }
-
-.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
-.reveal.in { opacity: 1; transform: none; }
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-  .reveal { opacity: 1; transform: none; }
-}
+.word { display: inline-block; margin-right: .3em; anim
