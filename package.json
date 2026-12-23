@@ -9,6 +9,7 @@
     "bench": "tsx --env-file=.env.local bench/run.ts"
   },
   "dependencies": {
+    "docx": "^9.0.0",
     "@supabase/ssr": "^0.5.2",
     "@supabase/supabase-js": "^2.46.1",
     "inngest": "^3.27.0",
