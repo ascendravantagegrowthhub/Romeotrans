@@ -1,18 +1,22 @@
 import type { Config } from "tailwindcss";
 
+const v = (name: string) => `rgb(var(--${name}) / <alpha-value>)`;
+
 const config: Config = {
   content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        ink: "#0B1220",
-        mist: "#F1F3F8",
-        line: "#D9DEE8",
-        night: "#0B1220",
-        night2: "#121C36",
-        gold: "#E8B64C",
-        leaf: { DEFAULT: "#1E2F5C", dark: "#0B1220", soft: "#E6EAF5" },
-        flag: { DEFAULT: "#E8B64C", soft: "#FBF0D2" },
+        mist: v("bg"),          // page background
+        card: v("card"),        // cards and panels
+        ink: v("text"),         // main text
+        muted: v("muted"),      // secondary text
+        line: v("border"),      // borders
+        onprimary: v("on-primary"),
+        primary: { DEFAULT: v("primary"), hover: v("primary-hover"), soft: v("primary-soft") },
+        // legacy names used by the app pages, mapped onto the palette
+        leaf: { DEFAULT: v("primary"), dark: v("primary-hover"), soft: v("primary-soft") },
+        flag: { DEFAULT: v("flag"), soft: v("flag-soft"), text: v("flag-text") },
       },
       fontFamily: {
         display: ["Georgia", "Cambria", "Times New Roman", "serif"],
