@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import ThemeToggle from "@/components/ThemeToggle";
+import EmblemHero from "@/components/EmblemHero";
 
 const LINE1 = "We moved the clinic from Surulere to Ikorodu last March, so the referral list changed too.".split(" ");
 const LINE2 = "Right, and Dr. Adeyemi signed off on the new intake form?".split(" ");
@@ -43,8 +44,9 @@ export default function Home() {
     <main className="bg-mist text-ink">
       <header className="sticky top-0 z-30 border-b border-line bg-mist/85 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-          <span className="font-display text-2xl font-bold tracking-tight">
-            Romeo<span className="text-primary">trans</span>
+          <span className="flex items-center gap-2.5 font-display text-2xl font-bold tracking-tight">
+            <img src="/logo-mark.png" alt="" width={36} height={36} className="rounded-lg" />
+            <span>Romeo<span className="text-primary">trans</span></span>
           </span>
           <nav className="flex items-center gap-4 text-sm">
             <a href="#how" className="hidden text-muted hover:text-ink sm:block">How it works</a>
@@ -86,6 +88,17 @@ export default function Home() {
             <p className="mt-4 text-sm text-muted">No card needed to start.</p>
           </div>
 
+          <EmblemHero />
+        </div>
+      </section>
+
+      {/* LIVE DEMO */}
+      <section className="mx-auto max-w-3xl px-6 py-20">
+        <Reveal>
+          <h2 className="text-center font-display text-3xl font-bold md:text-4xl">Watch a transcript appear.</h2>
+          <p className="mx-auto mt-3 max-w-md text-center text-muted">Speakers are separated, and the words the model is unsure about are flagged for you.</p>
+        </Reveal>
+        <Reveal className="mt-10" delay={120}>
           <div className="rounded-2xl border border-line bg-card p-6 shadow-xl shadow-primary/10" aria-label="Example transcript">
             <div className="flex h-16 items-center justify-between gap-[3px]" aria-hidden>
               {BARS.map((h, i) => (
@@ -109,7 +122,7 @@ export default function Home() {
               <span className="rounded-full bg-mist px-3 py-1">Ready to export</span>
             </div>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* USE CASE STRIP */}
